@@ -1,0 +1,9 @@
+entorno
+venv
+env
+.env
+__pycache__
+
+.vscode
+/blog/media
+staticfiles

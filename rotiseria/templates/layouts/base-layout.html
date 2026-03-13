@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link rel="shortcut icon" href="{% static 'img/logo.png' %}" type="image/x-icon" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Tailwind -->
+  <script src="{% static 'js/tailwind.js' %}"></script>
+
+  
+
+  <title>{% block title_layout %} Rotiseria {% endblock title_layout %}</title>
+
+  <!-- Tailwind custom theme -->
+  <style type="text/tailwindcss">
+  </style>
+</head>
+<body >
+  {% block banner %}
+  {% endblock banner %}
+  {% block content_layout %}
+  {% endblock content_layout %}
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends 'layouts/base-layout.html' %}
+
+{% block title_layout %}
+  Manolo Roti
+  {% block title %}{% endblock title %}
+{% endblock title_layout %}
+
+{% block content_layout %}
+
+  {% include 'components/commons/header.html' %}
+
+  {% if messages %}
+  <div class="max-w-6xl mx-auto px-4 mt-4">
+    {% for message in messages %}
+      {% if message.tags == 'success' %}
+        <div class="mb-2 rounded p-3 text-sm bg-green-100 text-green-900">
+      {% elif message.tags == 'error' or message.tags == 'danger' %}
+        <div class="mb-2 rounded p-3 text-sm bg-red-100 text-red-900">
+      {% else %}
+        <div class="mb-2 rounded p-3 text-sm bg-gray-100 text-gray-900">
+      {% endif %}
+          {{ message }}
+        </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <main class="bg-gray-50 min-h-screen">
+
+    <!-- contenedor principal -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+
+      {% block content %}
+      <div class="text-center text-gray-500 text-xl">
+        ⚠️ Carga un contenido
+      </div>
+      {% endblock content %}
+
+    </div>
+
+  </main>
+
+  {% include 'components/commons/footer.html' %}
+
+{% endblock content_layout %}

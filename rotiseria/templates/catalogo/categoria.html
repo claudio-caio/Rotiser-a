@@ -1,0 +1,57 @@
+{% extends "layouts/general-layout.html" %}
+{% load cart_extras %}
+
+{% block title %} {{ categoria.nombre }}{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-6">{{ categoria.nombre }}</h1>
+
+    {% if categoria.imagen %}
+    <img src="{{ categoria.imagen.url }}" alt="{{ categoria.nombre }}" class="w-full h-64 object-cover rounded-lg mb-6">
+    {% endif %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for producto in productos %}
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="w-full h-48 object-cover">
+            <div class="p-4">
+                <h2 class="text-xl font-semibold mb-2">{{ producto.nombre }}</h2>
+                <p class="text-gray-600 mb-2">{{ producto.descripcion|truncatechars:100 }}</p>
+                <p class="text-2xl font-bold text-green-600">${{ producto.precio }}</p>
+
+                {% with cantidad=request.session.cart|get_item:producto.id %}
+                    {% if cantidad %}
+                    <p class="text-sm text-gray-500 mb-2">En carrito: {{ cantidad }}</p>
+                    {% endif %}
+                {% endwith %}
+
+                {% if estado_rotiseria == 'cerrado' %}
+                    <div class="text-red-600 mb-2">La rotisería está cerrada, no se pueden agregar productos.</div>
+                {% else %}
+                <form action="{% url 'agregar_carrito' producto.id %}" method="post">
+
+                    {% csrf_token %}
+
+                    <div class="flex items-center gap-2 mb-3">
+
+                        <input type="number" name="cantidad" value="1" min="1" class="border rounded w-16 text-center">
+
+                        <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+
+                            Agregar
+
+                        </button>
+
+                    </div>
+
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-gray-500">No hay productos en esta categoría.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

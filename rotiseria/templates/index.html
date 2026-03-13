@@ -1,0 +1,36 @@
+{% extends 'layouts/general-layout.html' %}
+{% load static %}
+
+{% block title %}rotiseria{% endblock title %}
+
+{% block content %}
+
+<h1 class="text-3xl font-bold mb-8 text-center">
+Nuestro menú
+</h1>
+
+<div class="grid grid-cols-1 gap-6">
+
+{% for categoria in categorias %}
+
+<a href="/categoria/{{categoria.id}}/"
+class="relative bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+
+{% if categoria.imagen %}
+<img src="{{categoria.imagen.url}}"
+class="h-40 w-400 object-cover">
+{% endif %}
+
+<div class="absolute inset-0 flex items-center justify-center">
+<h2 class="text-2xl font-bold text-white bg-black/50 px-4 py-2 rounded">
+{{categoria.nombre}}
+</h2>
+</div>
+
+</a>
+
+{% endfor %}
+
+</div>
+
+{% endblock content %}

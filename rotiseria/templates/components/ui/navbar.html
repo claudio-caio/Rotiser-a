@@ -1,0 +1,104 @@
+<nav class="bg-red-600 text-white shadow">
+
+<div class="container mx-auto px-6 py-3 flex justify-between items-center">
+
+<!-- LOGO -->
+
+<a href="/" class="text-xl font-bold">
+🍗 Rotisería
+</a>
+
+{% if estado_rotiseria %}
+<span class="ml-4 text-sm font-semibold {% if estado_rotiseria == 'abierto' %}text-green-200{% else %}text-red-200{% endif %}">
+    {{ estado_rotiseria|capfirst }}
+</span>
+{% endif %}
+
+
+<!-- MENU DESKTOP -->
+
+<div class="hidden md:flex space-x-6 items-center">
+
+<a href="/"
+class="hover:text-yellow-300">
+
+Inicio
+
+</a>
+
+<a href="/"
+class="hover:text-yellow-300">
+
+Menú
+
+</a>
+
+<a href="{% url 'ver_carrito' %}"
+class="bg-green-600 text-white px-4 py-2 rounded">
+
+🛒 Carrito {% if total_productos %}({{ total_productos }}){% endif %}
+
+</a>
+
+</div>
+
+
+<!-- BOTON MOBILE -->
+
+<button id="menu-btn"
+class="md:hidden">
+
+☰
+
+</button>
+
+</div>
+
+
+<!-- MENU MOBILE -->
+
+<div id="mobile-menu"
+class="hidden bg-red-700 md:hidden">
+
+<a href="/"
+class="block px-6 py-2 hover:bg-red-800">
+
+Inicio
+
+</a>
+
+<a href="/"
+class="block px-6 py-2 hover:bg-red-800">
+
+Menú
+
+</a>
+
+<a href="/carrito/"
+class="block px-6 py-2 hover:bg-red-800">
+
+Carrito{% if total_productos %} ({{ total_productos }}){% endif %}
+
+</a>
+
+</div>
+
+</nav>
+
+
+<script>
+
+const btn = document.getElementById("menu-btn")
+const menu = document.getElementById("mobile-menu")
+
+if(btn){
+
+btn.addEventListener("click",()=>{
+
+menu.classList.toggle("hidden")
+
+})
+
+}
+
+</script>
